@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3ed">
+    <meta name="description" content="Oracle is an independent creative marketing agency helping ambitious brands find their signal and make it matter.">
+    <title>Oracle — Make your next move matter</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f5f3ed;
+        --ink: #1c211d;
+        --muted: #6f746d;
+        --line: #d8d8cf;
+        --lime: #d2f36b;
+        --orange: #f16d4b;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; }
+      .wrap { width: min(1240px, calc(100% - 72px)); margin-inline: auto; }
+      .eyebrow {
+        margin: 0;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .14em;
+        line-height: 1.5;
+        text-transform: uppercase;
+      }
+      .topbar {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        min-height: 88px;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+      }
+      .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 21px;
+        font-weight: 800;
+        letter-spacing: -.08em;
+      }
+      .mark {
+        display: grid;
+        width: 25px;
+        height: 25px;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--orange);
+        color: var(--ink);
+        font-family: var(--serif);
+        font-size: 18px;
+        font-weight: 400;
+        letter-spacing: -.08em;
+      }
+      .nav-links { display: flex; align-items: center; gap: 36px; }
+      .nav-links a:not(.nav-cta) {
+        color: #555b54;
+        font-size: 13px;
+        transition: color .2s ease;
+      }
+      .nav-links a:hover { color: var(--ink); }
+      .nav-cta, .button {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        padding: 0 19px;
+        border: 1px solid var(--ink);
+        border-radius: 2px;
+        background: var(--ink);
+        color: white;
+        font-size: 12px;
+        font-weight: 650;
+        transition: background .2s ease, color .2s ease, transform .2s ease;
+      }
+      .nav-cta:hover, .button:hover { transform: translateY(-2px); background: transparent; color: var(--ink); }
+      .nav-cta { min-height: 40px; }
+      .menu-toggle { display: none; }
+
+      .hero {
+        display: grid;
+        min-height: 650px;
+        grid-template-columns: 1.12fr .88fr;
+        align-items: center;
+        gap: 6%;
+        padding-block: 84px 104px;
+      }
+      .hero-copy { position: relative; z-index: 1; }
+      .hero-copy .eyebrow { margin-bottom: 27px; }
+      h1 {
+        max-width: 700px;
+        margin: 0;
+        font-size: clamp(58px, 8vw, 108px);
+        font-weight: 550;
+        letter-spacing: -.085em;
+        line-height: .91;
+      }
+      h1 em, h2 em { font-family: var(--serif); font-weight: 400; }
+      h1 em { color: var(--orange); }
+      .hero-text {
+        max-width: 410px;
+        margin: 28px 0 31px;
+        color: #666b64;
+        font-size: 15px;
+        line-height: 1.75;
+      }
+      .hero-art {
+        position: relative;
+        display: grid;
+        min-height: 420px;
+        place-items: center;
+        overflow: hidden;
+        background: #e7e8d8;
+      }
+      .hero-art::before {
+        position: absolute;
+        inset: 9% 12%;
+        border: 1px solid rgba(28, 33, 29, .16);
+        border-radius: 50%;
+        content: "";
+        transform: rotate(-31deg) scaleY(.47);
+      }
+      .hero-art::after {
+        position: absolute;
+        inset: 15% 8%;
+        border: 1px solid rgba(28, 33, 29, .13);
+        border-radius: 50%;
+        content: "";
+        transform: rotate(38deg) scaleY(.48);
+      }
+      .sun {
+        position: relative;
+        width: min(58%, 260px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--orange);
+        box-shadow: 0 0 90px rgba(241, 109, 75, .16);
+      }
+      .sun::before, .sun::after {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 135%;
+        height: 1px;
+        background: rgba(28, 33, 29, .28);
+        content: "";
+        transform: translate(-50%, -50%) rotate(54deg);
+      }
+      .sun::after { transform: translate(-50%, -50%) rotate(-54deg); }
+      .art-note {
+        position: absolute;
+        right: 20px;
+        bottom: 18px;
+        color: #5f665c;
+        font-size: 10px;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+      .hero-index {
+        position: absolute;
+        top: 18px;
+        left: 20px;
+        color: #62685f;
+        font-size: 10px;
+        letter-spacing: .1em;
+      }
+      .scroll-note {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 40px;
+        color: var(--muted);
+        font-size: 10px;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+      }
+      .scroll-note::before { width: 34px; height: 1px; background: var(--orange); content: ""; }
+
+      .proof {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 32px;
+        padding-block: 27px;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .proof-label { align-self: center; color: var(--muted); font-size: 11px; }
+      .client-list {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px 30px;
+        color: #73786f;
+        font-size: 14px;
+        font-weight: 750;
+        letter-spacing: -.04em;
+      }
+      .client-list span:nth-child(2) { font-family: var(--serif); font-size: 17px; font-style: italic; }
+      .client-list span:nth-child(3) { letter-spacing: .13em; }
+      .client-list span:nth-child(4) { font-weight: 400; letter-spacing: .08em; }
+      .client-list span:nth-child(5) { font-size: 11px; letter-spacing: .17em; }
+
+      .section { padding-block: 125px; }
+      .section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 30px;
+        margin-bottom: 48px;
+      }
+      h2 {
+        max-width: 670px;
+        margin: 14px 0 0;
+        font-size: clamp(42px, 6vw, 72px);
+        font-weight: 520;
+        letter-spacing: -.075em;
+        line-height: .98;
+      }
+      .section-head > p {
+        max-width: 260px;
+        margin: 0 0 4px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+      .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+      .project-art {
+        position: relative;
+        display: grid;
+        min-height: 365px;
+        place-items: center;
+        overflow: hidden;
+      }
+      .project-art::after {
+        position: absolute;
+        inset: 0;
+        border: 1px solid rgba(28, 33, 29, .08);
+        content: "";
+        pointer-events: none;
+      }
+      .project-art.citrus { background: #e7e9d8; }
+      .project-art.form { background: #ddded8; }
+      .citrus-orb {
+        display: grid;
+        width: 210px;
+        aspect-ratio: 1;
+        place-items: center;
+        border-radius: 50%;
+        background: #d8ee73;
+        color: #253126;
+        font-family: var(--serif);
+        font-size: 56px;
+        letter-spacing: -.08em;
+        transform: rotate(-13deg);
+      }
+      .citrus-orb::after {
+        position: absolute;
+        width: 280px;
+        height: 280px;
+        border: 1px solid rgba(37, 49, 38, .3);
+        border-radius: 50%;
+        content: "";
+        transform: rotate(44deg) scaleY(.35);
+      }
+      .form-shape {
+        display: grid;
+        width: 210px;
+        height: 260px;
+        place-items: center;
+        background: #f1eee5;
+        color: #26332d;
+        box-shadow: 15px 15px 0 #b5c2ae;
+        font-size: 52px;
+        font-weight: 700;
+        letter-spacing: -.1em;
+        transform: rotate(7deg);
+      }
+      .project-meta {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        padding-top: 17px;
+      }
+      .project-meta h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; letter-spacing: -.04em; }
+      .project-meta p { margin: 0; color: var(--muted); font-size: 12px; }
+      .project-type { color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+
+      .services {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      .services .eyebrow { color: #9da49a; }
+      .services h2 { max-width: 750px; }
+      .services .section-head > p { color: #adb1a8; }
+      .service-list { border-top: 1px solid #444a42; }
+      .service-row {
+        display: grid;
+        grid-template-columns: 70px 1fr 1fr 26px;
+        align-items: center;
+        gap: 22px;
+        padding: 24px 0;
+        border-bottom: 1px solid #444a42;
+      }
+      .service-number { color: #9da49a; font-size: 11px; }
+      .service-row h3 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -.04em; }
+      .service-row p { max-width: 350px; margin: 0; color: #adb1a8; font-size: 12px; line-height: 1.6; }
+      .service-arrow { color: var(--lime); font-size: 21px; }
+
+      .belief {
+        display: grid;
+        grid-template-columns: .75fr 1.25fr;
+        gap: 10%;
+      }
+      .belief-copy h2 { max-width: 550px; font-size: clamp(42px, 5.7vw, 68px); }
+      .belief-copy h2 em { color: var(--orange); }
+      .belief-detail { padding-top: 57px; }
+      .belief-detail p { max-width: 480px; margin: 0 0 24px; color: #666b64; font-size: 14px; line-height: 1.8; }
+      .belief-detail .eyebrow { margin-top: 39px; color: var(--ink); }
+      .belief-detail .eyebrow span { color: var(--orange); }
+
+      .contact {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 40px;
+        padding: 75px 7%;
+        background: var(--lime);
+      }
+      .contact h2 { max-width: 650px; margin-top: 13px; font-size: clamp(42px, 6.5vw, 78px); }
+      .contact .eyebrow { color: #586044; }
+      .contact .button { flex: 0 0 auto; border-color: var(--ink); background: var(--ink); }
+      .contact .button:hover { background: transparent; color: var(--ink); }
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-block: 28px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .footer-links { display: flex; gap: 24px; }
+      .footer-links a:hover { color: var(--ink); }
+
+      @media (max-width: 760px) {
+        .wrap { width: min(100% - 40px, 560px); }
+        .topbar { min-height: 70px; }
+        .menu-toggle {
+          display: inline-flex;
+          width: 42px;
+          height: 42px;
+          align-items: center;
+          justify-content: center;
+          border: 1px solid var(--line);
+          border-radius: 50%;
+          background: transparent;
+          color: var(--ink);
+          font-size: 20px;
+        }
+        .nav-links {
+          position: absolute;
+          top: calc(100% + 1px);
+          right: 0;
+          left: 0;
+          display: none;
+          align-items: stretch;
+          gap: 0;
+          padding: 12px 20px 20px;
+          border-bottom: 1px solid var(--line);
+          background: var(--paper);
+        }
+        .nav-links.open { display: flex; flex-direction: column; }
+        .nav-links a:not(.nav-cta) { padding: 14px 0; border-bottom: 1px solid var(--line); }
+        .nav-cta { margin-top: 14px; }
+        .hero { min-height: auto; grid-template-columns: 1fr; gap: 42px; padding-block: 70px 70px; }
+        h1 { font-size: clamp(60px, 15vw, 92px); }
+        .hero-art { min-height: 330px; }
+        .scroll-note { margin-top: 30px; }
+        .proof { grid-template-columns: 1fr; gap: 18px; }
+        .client-list { justify-content: flex-start; gap: 18px 28px; }
+        .section { padding-block: 82px; }
+        .section-head { align-items: flex-start; flex-direction: column; margin-bottom: 32px; }
+        .section-head > p { max-width: 400px; }
+        .work-grid { grid-template-columns: 1fr; gap: 34px; }
+        .project-art { min-height: 320px; }
+        .service-row { grid-template-columns: 32px 1fr 20px; gap: 12px; }
+        .service-row p { grid-column: 2 / 3; grid-row: 2; }
+        .service-arrow { grid-column: 3; grid-row: 1; }
+        .belief { grid-template-columns: 1fr; gap: 8px; }
+        .belief-detail { padding-top: 18px; }
+        .contact { align-items: flex-start; flex-direction: column; padding: 45px 28px; }
+        footer { align-items: flex-start; flex-direction: column; padding-block: 25px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar wrap">
+      <a class="wordmark" href="#top" aria-label="Oracle home"><span class="mark" aria-hidden="true">o</span>ORACLE</a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">☰</button>
+      <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#services">What we do</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Independent by nature. Ambitious by design.</p>
+          <h1 id="hero-title">Make your<br>next move <em>matter.</em></h1>
+          <p class="hero-text">We help ambitious brands find their signal, tell a sharper story, and turn attention into momentum.</p>
+          <a class="button" href="#work">Explore our work <span aria-hidden="true">↘</span></a>
+          <div class="scroll-note">Strategy with a point of view</div>
+        </div>
+        <div class="hero-art" aria-label="Abstract illustration of an orange sun crossed by orbital lines" role="img">
+          <span class="hero-index">O—01 / THE BIG PICTURE</span>
+          <div class="sun" aria-hidden="true"></div>
+          <span class="art-note">Find your own orbit</span>
+        </div>
+      </section>
+
+      <section class="proof wrap" aria-label="Selected clients">
+        <div class="proof-label">Good company we've kept</div>
+        <div class="client-list" aria-label="Client names">
+          <span>northstar</span><span>Common Ground</span><span>FORM&FIELD</span><span>daylight</span><span>STUDIO N°8</span>
+        </div>
+      </section>
+
+      <section class="section wrap" id="work" aria-labelledby="work-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">A few things we've put into the world</p>
+            <h2 id="work-title">Work that moves<br>the <em>needle.</em></h2>
+          </div>
+          <p>Good work should look good. Great work makes a difference you can feel.</p>
+        </div>
+        <div class="work-grid">
+          <article class="project">
+            <div class="project-art citrus" role="img" aria-label="Lime green citrus-inspired brand illustration">
+              <div class="citrus-orb" aria-hidden="true">citrus</div>
+            </div>
+            <div class="project-meta">
+              <div><h3>A brighter kind of everyday</h3><p>Making better-for-you feel like more fun.</p></div>
+              <span class="project-type">Brand platform · Launch</span>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-art form" role="img" aria-label="Minimal editorial brand artwork with a sculptural letterform">
+              <div class="form-shape" aria-hidden="true">F/F</div>
+            </div>
+            <div class="project-meta">
+              <div><h3>Room for a new perspective</h3><p>A modern identity for spaces that inspire.</p></div>
+              <span class="project-type">Identity · Digital</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section services" id="services" aria-labelledby="services-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Clarity first. Creativity always.</p>
+              <h2 id="services-title">The right idea.<br>In the right <em>hands.</em></h2>
+            </div>
+            <p>One senior team from first question to final detail. No handoffs. No noise.</p>
+          </div>
+          <div class="service-list">
+            <article class="service-row">
+              <span class="service-number">01</span><h3>Brand strategy</h3>
+              <p>Positioning, audience insight, and a point of view people can believe in.</p><span class="service-arrow" aria-hidden="true">↗</span>
+            </article>
+            <article class="service-row">
+              <span class="service-number">02</span><h3>Creative & identity</h3>
+              <p>Distinctive identities and stories built to be remembered and recognized.</p><span class="service-arrow" aria-hidden="true">↗</span>
+            </article>
+            <article class="service-row">
+              <span class="service-number">03</span><h3>Campaigns & growth</h3>
+              <p>Connected campaigns that turn a good first impression into lasting action.</p><span class="service-arrow" aria-hidden="true">↗</span>
+            </article>
+            <article class="service-row">
+              <span class="service-number">04</span><h3>Digital experiences</h3>
+              <p>Useful, beautiful digital touchpoints that make every interaction count.</p><span class="service-arrow" aria-hidden="true">↗</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap belief" id="about" aria-labelledby="belief-title">
+        <div class="belief-copy">
+          <p class="eyebrow">A little about our point of view</p>
+          <h2 id="belief-title">Less noise.<br>More <em>meaning.</em></h2>
+        </div>
+        <div class="belief-detail">
+          <p>Oracle is an independent marketing agency for people building what comes next. We bring sharp thinking and generous creativity to the moments that matter most for your business.</p>
+          <p>Small on purpose, collaborative by default. We get close to the problem, get curious about the people, then make work that earns its place in the world.</p>
+          <p class="eyebrow"><span>↗</span> Clear thinking. Brave making. Better outcomes.</p>
+        </div>
+      </section>
+
+      <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+        <div>
+          <p class="eyebrow">Your next move starts here</p>
+          <h2 id="contact-title">Got a good<br>one in <em>mind?</em></h2>
+        </div>
+        <a class="button" href="mailto:hello@oracle.agency">Tell us about it <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">o</span>ORACLE</a>
+      <span>Independent thinking for a world in motion.</span>
+      <div class="footer-links">
+        <a href="mailto:hello@oracle.agency">Email</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+      <span>© 2026 Oracle Studio</span>
+    </footer>
+    <script>
+      const menuButton = document.querySelector(".menu-toggle");
+      const navigation = document.querySelector("#primary-nav");
+
+      menuButton.addEventListener("click", () => {
+        const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!isOpen));
+        menuButton.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+        navigation.classList.toggle("open", !isOpen);
+      });
+
+      navigation.addEventListener("click", (event) => {
+        if (event.target instanceof HTMLAnchorElement) {
+          navigation.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Open navigation");
+        }
+      });
+    </script>
+  </body>
+</html>
